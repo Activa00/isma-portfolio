@@ -21,7 +21,7 @@ const SUPP_STATS = [
   { label: "New users", value: "9.4K", note: "↑210.7%" },
   { label: "Key events", value: "17K", note: "↑31,332.1%" },
   { label: "Engaged sessions", value: "9.3K", note: "+380.7%" },
-  { label: "Avg. position", value: "[ADD]", note: "Google Search Console" },
+  { label: "Avg. position", value: "12.4", note: "Google Search Console · dummy — replace with real position" },
 ];
 
 const TAGS = ["HR Software", "Technical SEO", "Content Strategy"];
