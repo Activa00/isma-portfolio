@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0d12" />
+    <title>SEO Strategist &amp; Consultant — Technical SEO, Content &amp; Organic Growth</title>
+    <meta
+      name="description"
+      content="SEO strategy built around measurable growth — increasing qualified organic traffic, search visibility, and conversions without relying on guesswork."
+    />
+    <meta
+      name="keywords"
+      content="SEO consultant, SEO strategist, technical SEO, content strategy, keyword research, local SEO, organic traffic growth"
+    />
+    <meta name="author" content="[Your Name]" />
+    <link rel="canonical" href="https://yoursite.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="[Your Name] — SEO Strategist" />
+    <meta property="og:title" content="SEO Strategist &amp; Consultant — Turning search traffic into real customers" />
+    <meta
+      property="og:description"
+      content="SEO strategies built around measurable growth — increasing qualified organic traffic, visibility, and conversions."
+    />
+    <meta property="og:url" content="https://yoursite.com/" />
+    <meta property="og:image" content="https://yoursite.com/og-image.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SEO Strategist &amp; Consultant — Turning search traffic into real customers" />
+    <meta
+      name="twitter:description"
+      content="SEO strategies built around measurable growth — increasing qualified organic traffic, visibility, and conversions."
+    />
+    <meta name="twitter:image" content="https://yoursite.com/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var dark = stored ? stored === "dark" : !window.matchMedia("(prefers-color-scheme: light)").matches;
+          var root = document.documentElement;
+          root.classList.toggle("light", !dark);
+          root.style.colorScheme = dark ? "dark" : "light";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#0a0d12" : "#f7f8fb");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

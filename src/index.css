@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --c-bg-deep: 7 9 13;
+  --c-bg: 10 13 18;
+  --c-surface: 17 21 29;
+  --c-surface-2: 22 27 37;
+  --c-surface-3: 20 25 35;
+  --c-surface-strong: 23 28 40;
+  --c-surface-stronger: 30 37 50;
+  --c-fg: 255 255 255;
+  --c-mist: 163 174 191;
+  --c-mist-dim: 123 132 148;
+  --c-mist-faint: 90 98 113;
+  --c-accent: 249 115 22;
+  --c-line: rgba(255, 255, 255, 0.08);
+  --c-line-soft: rgba(255, 255, 255, 0.05);
+  --c-grid: rgba(255, 255, 255, 0.035);
+  --c-chart-grid: rgba(255, 255, 255, 0.06);
+  --c-chart-alt: rgba(163, 174, 191, 0.45);
+}
+
+html.light {
+  color-scheme: light;
+  --c-bg-deep: 238 240 244;
+  --c-bg: 247 248 251;
+  --c-surface: 255 255 255;
+  --c-surface-2: 241 243 247;
+  --c-surface-3: 244 246 249;
+  --c-surface-strong: 238 241 245;
+  --c-surface-stronger: 226 230 236;
+  --c-fg: 15 23 42;
+  --c-mist: 71 85 105;
+  --c-mist-dim: 100 116 139;
+  --c-mist-faint: 148 163 184;
+  --c-accent: 249 115 22;
+  --c-line: rgba(15, 23, 42, 0.12);
+  --c-line-soft: rgba(15, 23, 42, 0.07);
+  --c-grid: rgba(15, 23, 42, 0.05);
+  --c-chart-grid: rgba(15, 23, 42, 0.1);
+  --c-chart-alt: rgba(71, 85, 105, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  @apply bg-ink-950 text-white font-sans antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(249, 115, 22, 0.85);
+  color: #0a0d12;
+}
+
+:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--c-bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-surface-strong);
+  border-radius: 6px;
+  border: 3px solid var(--c-bg-deep);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-mist-faint);
+}
+
+/* Scroll-reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Delay helpers */
+.reveal[data-delay="1"] { transition-delay: 80ms; }
+.reveal[data-delay="2"] { transition-delay: 160ms; }
+.reveal[data-delay="3"] { transition-delay: 240ms; }
+.reveal[data-delay="4"] { transition-delay: 320ms; }
+.reveal[data-delay="5"] { transition-delay: 400ms; }
+
+/* Subtle grid backdrop for data sections */
+.grid-backdrop {
+  background-image:
+    linear-gradient(var(--c-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stagger > * {
+    opacity: 0;
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .hero-stagger > *:nth-child(1) { animation-delay: 50ms; }
+  .hero-stagger > *:nth-child(2) { animation-delay: 140ms; }
+  .hero-stagger > *:nth-child(3) { animation-delay: 230ms; }
+  .hero-stagger > *:nth-child(4) { animation-delay: 320ms; }
+  .hero-stagger > *:nth-child(5) { animation-delay: 410ms; }
+  .hero-stagger > *:nth-child(6) { animation-delay: 500ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stagger > * {
+    opacity: 1;
+    animation: none;
+  }
+}
